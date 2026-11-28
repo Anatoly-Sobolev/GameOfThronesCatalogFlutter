@@ -25,7 +25,53 @@ class FailingRepository implements ICharacterRepository {
   }
 }
 
+class PageRetryRepository implements ICharacterRepository {
+  final pages = <int>[];
+  bool failPage = true;
+  @override
+  Future<List<CharacterModel>> getCharacters({
+    String query = '',
+    int page = 1,
+  }) async {
+    pages.add(page);
+    if (page == 2 && failPage) throw LoadFailure.timeout;
+    return List.generate(
+      20,
+      (index) => CharacterModel(
+        id: (page - 1) * 20 + index + 1,
+        name: 'Character $index',
+        gender: '',
+        culture: '',
+        born: '',
+        titles: [],
+        aliases: [],
+        playedBy: [],
+      ),
+    );
+  }
+
+  @override
+  Future<CharacterModel?> getCharacterById(int id) async => null;
+}
+
 void main() {
+  test('page retry retains loaded data and requests the failed page', () async {
+    final repository = PageRetryRepository();
+    final cubit = CharacterListCubit(repository);
+    addTearDown(cubit.close);
+    await cubit.load();
+    await cubit.more();
+    final failed = cubit.state as CharacterListLoaded;
+    expect(failed.characters.length, 20);
+    expect(failed.failure, LoadFailure.timeout);
+    repository.failPage = false;
+    await cubit.more();
+    final loaded = cubit.state as CharacterListLoaded;
+    expect(loaded.characters.map((item) => item.id).toSet().length, 40);
+    expect(loaded.failure, isNull);
+    expect(repository.pages, [1, 2, 2]);
+  });
+
   test('list and detail retain each expected failure and can retry', () async {
     final repository = FailingRepository();
     final list = CharacterListCubit(repository);
