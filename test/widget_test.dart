@@ -25,7 +25,7 @@ class FixtureRepository implements ICharacterRepository {
             (entry) => CharacterModel(
               id: entry.key + 1,
               name: entry.value,
-              gender: '',
+              gender: 'Male',
               culture: '',
               born: '',
               titles: [],
@@ -77,6 +77,8 @@ void main() {
 
     expect(find.text('Jon Snow'), findsOneWidget);
     expect(find.text('Daenerys Targaryen'), findsOneWidget);
+    expect(find.text('Мужской'), findsWidgets);
+    expect(find.text('Male'), findsNothing);
 
     await tester.enterText(find.byType(TextField), 'Arya');
     await tester.pump(const Duration(milliseconds: 401));
@@ -101,6 +103,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Game of Thrones characters'), findsOneWidget);
+    expect(find.text('Male'), findsWidgets);
   });
 
   testWidgets('shows not found screen for invalid character id', (
