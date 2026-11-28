@@ -2,7 +2,10 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/load_failure.dart';
+
 import '../../../domain/i_character_repository.dart';
+
 import '../../../domain/character_model.dart';
 import 'character_list_state.dart';
 
@@ -53,12 +56,12 @@ class CharacterListCubit extends Cubit<CharacterListState> {
                 more: page.length == 20,
               ),
       );
-    } catch (_) {
+    } on LoadFailure catch (failure) {
       if (isClosed || generation != _generation) return;
       emit(
         previous.isEmpty
-            ? CharacterListError(query: query)
-            : CharacterListLoaded(previous, query: query, failed: true),
+            ? CharacterListError(query: query, failure: failure)
+            : CharacterListLoaded(previous, query: query, failure: failure),
       );
     } finally {
       if (generation == _generation) _busy = false;

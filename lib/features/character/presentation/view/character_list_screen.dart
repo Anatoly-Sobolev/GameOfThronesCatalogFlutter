@@ -3,7 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../utils/load_failure_format.dart';
+
 import '../bloc/list/character_list_cubit.dart';
+
 import '../bloc/list/character_list_state.dart';
 import 'widgets/character_card.dart';
 
@@ -97,13 +100,19 @@ class _CharacterListContent extends StatelessWidget {
           ],
         ),
       ),
-      CharacterListError() => Center(
-        child: TextButton(
-          onPressed: context.read<CharacterListCubit>().load,
-          child: Text(strings.retryLoad),
+      CharacterListError(:final failure) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(failure.message(strings)),
+            TextButton(
+              onPressed: context.read<CharacterListCubit>().load,
+              child: Text(strings.retry),
+            ),
+          ],
         ),
       ),
-      CharacterListLoaded(:final characters, :final more, :final failed) =>
+      CharacterListLoaded(:final characters, :final more, :final failure) =>
         ListView.separated(
           key: const PageStorageKey('character-list'),
           itemCount: characters.length + (more ? 1 : 0),
@@ -111,7 +120,7 @@ class _CharacterListContent extends StatelessWidget {
           itemBuilder: (context, index) {
             if (index == characters.length) {
               final cubit = context.read<CharacterListCubit>();
-              if (!failed) {
+              if (failure == null) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (!cubit.isClosed && identical(cubit.state, state)) {
                     cubit.more();
@@ -119,10 +128,16 @@ class _CharacterListContent extends StatelessWidget {
                 });
               }
               return Center(
-                child: failed
-                    ? TextButton(
-                        onPressed: cubit.more,
-                        child: Text(strings.retryLoad),
+                child: failure != null
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(failure.message(strings)),
+                          TextButton(
+                            onPressed: cubit.more,
+                            child: Text(strings.retry),
+                          ),
+                        ],
                       )
                     : const CircularProgressIndicator(),
               );

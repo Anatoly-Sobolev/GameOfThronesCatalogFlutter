@@ -62,4 +62,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get retryLoad => 'Ошибка загрузки. Повторить';
+
+  @override
+  String get errorOffline => 'Нет подключения к интернету';
+
+  @override
+  String get errorTimeout => 'Сервер не ответил вовремя';
+
+  @override
+  String get errorServer => 'Ошибка сервера';
+
+  @override
+  String get errorInvalidResponse => 'Не удалось прочитать ответ сервера';
+
+  @override
+  String get retry => 'Повторить';
 }

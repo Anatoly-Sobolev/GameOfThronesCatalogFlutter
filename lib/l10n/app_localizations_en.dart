@@ -62,4 +62,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retryLoad => 'Loading failed. Retry';
+
+  @override
+  String get errorOffline => 'No internet connection';
+
+  @override
+  String get errorTimeout => 'The server took too long to respond';
+
+  @override
+  String get errorServer => 'Server error';
+
+  @override
+  String get errorInvalidResponse => 'Unable to read the server response';
+
+  @override
+  String get retry => 'Retry';
 }

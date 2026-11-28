@@ -1,3 +1,5 @@
+import '../../../domain/load_failure.dart';
+
 import '../../../domain/character_model.dart';
 
 sealed class CharacterDetailState {
@@ -22,6 +24,7 @@ final class CharacterDetailNotFound extends CharacterDetailState {
 }
 
 final class CharacterDetailError extends CharacterDetailState {
-  const CharacterDetailError(this.id);
+  const CharacterDetailError(this.id, this.failure);
+  final LoadFailure failure;
   final int id;
 }

@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/load_failure.dart';
+
 import '../../../domain/i_character_repository.dart';
 import 'character_detail_state.dart';
 
@@ -31,8 +33,8 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
       }
 
       emit(CharacterDetailLoaded(character, father: father));
-    } catch (_) {
-      if (!isClosed) emit(CharacterDetailError(id));
+    } on LoadFailure catch (failure) {
+      if (!isClosed) emit(CharacterDetailError(id, failure));
     }
   }
 }

@@ -205,6 +205,36 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Ошибка загрузки. Повторить'**
   String get retryLoad;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In ru, this message translates to:
+  /// **'Нет подключения к интернету'**
+  String get errorOffline;
+
+  /// No description provided for @errorTimeout.
+  ///
+  /// In ru, this message translates to:
+  /// **'Сервер не ответил вовремя'**
+  String get errorTimeout;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In ru, this message translates to:
+  /// **'Ошибка сервера'**
+  String get errorServer;
+
+  /// No description provided for @errorInvalidResponse.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать ответ сервера'**
+  String get errorInvalidResponse;
+
+  /// No description provided for @retry.
+  ///
+  /// In ru, this message translates to:
+  /// **'Повторить'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate
