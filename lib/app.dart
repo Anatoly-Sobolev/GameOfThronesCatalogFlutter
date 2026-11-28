@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'package:dio/dio.dart';
+
+import 'common/network/dio_client.dart';
+import 'features/character/data/character_api.dart';
+import 'features/character/data/network_character_source.dart';
 import 'common/locale/locale_cubit.dart';
 import 'common/navigation/app_router.dart';
 import 'common/theme/app_theme.dart';
@@ -23,22 +28,27 @@ class GameOfThronesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<ICharacterRepository>(
-      create: (context) => repository ?? CharacterRepository.network(),
-      dispose: (value) {
-        if (repository == null) (value as CharacterRepository).close();
-      },
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (context) => ThemeCubit()),
-          BlocProvider(create: (context) => LocaleCubit(initialLocale)),
-          BlocProvider(
-            create: (context) =>
-                CharacterListCubit(context.read<ICharacterRepository>())
-                  ..load(),
-          ),
-        ],
-        child: const _AppView(),
+    return RepositoryProvider<Dio>(
+      create: (_) => createDioClient(),
+      dispose: (client) => client.close(force: true),
+      child: RepositoryProvider<ICharacterRepository>(
+        create: (context) =>
+            repository ??
+            CharacterRepository(
+              NetworkCharacterSource(CharacterApi(context.read<Dio>())),
+            ),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => ThemeCubit()),
+            BlocProvider(create: (context) => LocaleCubit(initialLocale)),
+            BlocProvider(
+              create: (context) =>
+                  CharacterListCubit(context.read<ICharacterRepository>())
+                    ..load(),
+            ),
+          ],
+          child: const _AppView(),
+        ),
       ),
     );
   }

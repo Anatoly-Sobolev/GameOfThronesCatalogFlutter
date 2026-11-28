@@ -1,25 +1,11 @@
-import 'package:dio/dio.dart';
-
 import '../domain/character_model.dart';
 import '../domain/i_character_repository.dart';
 import '../domain/load_failure.dart';
-import 'character_api.dart';
 import 'network_character_source.dart';
 
 class CharacterRepository implements ICharacterRepository {
   CharacterRepository(this.source);
   final NetworkCharacterSource source;
-
-  factory CharacterRepository.network() {
-    final client = Dio(
-      BaseOptions(
-        baseUrl: 'https://anapioficeandfire.com/api/',
-        connectTimeout: const Duration(seconds: 12),
-        receiveTimeout: const Duration(seconds: 15),
-      ),
-    );
-    return CharacterRepository(NetworkCharacterSource(CharacterApi(client)));
-  }
 
   @override
   Future<List<CharacterModel>> getCharacters({
@@ -39,6 +25,4 @@ class CharacterRepository implements ICharacterRepository {
       rethrow;
     }
   }
-
-  void close() => source.api.client.close(force: true);
 }
