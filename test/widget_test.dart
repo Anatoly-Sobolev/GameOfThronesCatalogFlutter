@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:game_of_thrones_catalog/app.dart';
 import 'package:game_of_thrones_catalog/common/navigation/app_router.dart';
 import 'package:game_of_thrones_catalog/features/character/domain/character_model.dart';
+import 'package:game_of_thrones_catalog/features/character/domain/load_failure.dart';
 import 'package:game_of_thrones_catalog/features/character/domain/i_character_repository.dart';
 import 'package:game_of_thrones_catalog/features/character/presentation/bloc/detail/character_detail_cubit.dart';
 import 'package:game_of_thrones_catalog/features/character/presentation/bloc/detail/character_detail_state.dart';
@@ -46,7 +47,25 @@ class FixtureRepository implements ICharacterRepository {
       entries.where((item) => item.id == id).firstOrNull;
 }
 
+class UnavailableFatherRepository extends FixtureRepository {
+  const UnavailableFatherRepository();
+  @override
+  Future<CharacterModel?> getCharacterById(int id) async {
+    if (id == 4) throw LoadFailure.offline;
+    return super.getCharacterById(id);
+  }
+}
+
 void main() {
+  test('keeps the character when the father request fails', () async {
+    final cubit = CharacterDetailCubit(const UnavailableFatherRepository());
+    addTearDown(cubit.close);
+    await cubit.load(5);
+    final state = cubit.state as CharacterDetailLoaded;
+    expect(state.character.name, 'Sansa Stark');
+    expect(state.father, isNull);
+  });
+
   testWidgets('shows and filters characters', (tester) async {
     await tester.pumpWidget(
       const GameOfThronesApp(

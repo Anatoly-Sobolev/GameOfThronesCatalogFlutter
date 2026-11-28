@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../domain/load_failure.dart';
 
 import '../../../domain/i_character_repository.dart';
+import '../../../domain/character_model.dart';
 import 'character_detail_state.dart';
 
 class CharacterDetailCubit extends Cubit<CharacterDetailState> {
@@ -23,10 +24,16 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
         return;
       }
 
+      if (isClosed) return;
+      CharacterModel? father;
       final fatherId = character.fatherId;
-      final father = fatherId == null
-          ? null
-          : await _repository.getCharacterById(fatherId);
+      if (fatherId != null) {
+        try {
+          father = await _repository.getCharacterById(fatherId);
+        } on LoadFailure {
+          father = null;
+        }
+      }
 
       if (isClosed) {
         return;
