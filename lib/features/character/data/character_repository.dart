@@ -2,6 +2,7 @@ import '../domain/character_model.dart';
 import '../domain/i_character_repository.dart';
 import '../domain/load_failure.dart';
 import 'network_character_source.dart';
+import 'mappers/character_mapper.dart';
 
 class CharacterRepository implements ICharacterRepository {
   CharacterRepository(this.source);
