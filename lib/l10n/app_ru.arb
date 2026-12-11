@@ -16,7 +16,6 @@
   "female": "Женский",
   "changeTheme": "Сменить тему",
   "changeLanguage": "Сменить язык",
-  "retryLoad": "Ошибка загрузки. Повторить",
   "errorOffline": "Нет подключения к интернету",
   "errorTimeout": "Сервер не ответил вовремя",
   "errorServer": "Ошибка сервера",

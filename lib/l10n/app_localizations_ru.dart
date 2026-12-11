@@ -61,9 +61,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get changeLanguage => 'Сменить язык';
 
   @override
-  String get retryLoad => 'Ошибка загрузки. Повторить';
-
-  @override
   String get errorOffline => 'Нет подключения к интернету';
 
   @override

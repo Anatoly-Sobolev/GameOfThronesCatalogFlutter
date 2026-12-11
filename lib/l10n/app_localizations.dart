@@ -200,12 +200,6 @@ abstract class AppLocalizations {
   /// **'Сменить язык'**
   String get changeLanguage;
 
-  /// No description provided for @retryLoad.
-  ///
-  /// In ru, this message translates to:
-  /// **'Ошибка загрузки. Повторить'**
-  String get retryLoad;
-
   /// No description provided for @errorOffline.
   ///
   /// In ru, this message translates to:

@@ -61,9 +61,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeLanguage => 'Change language';
 
   @override
-  String get retryLoad => 'Loading failed. Retry';
-
-  @override
   String get errorOffline => 'No internet connection';
 
   @override

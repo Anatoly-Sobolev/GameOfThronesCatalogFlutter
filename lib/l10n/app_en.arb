@@ -16,7 +16,6 @@
   "female": "Female",
   "changeTheme": "Change theme",
   "changeLanguage": "Change language",
-  "retryLoad": "Loading failed. Retry",
   "errorOffline": "No internet connection",
   "errorTimeout": "The server took too long to respond",
   "errorServer": "Server error",
