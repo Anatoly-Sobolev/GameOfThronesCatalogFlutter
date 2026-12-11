@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Game of Thrones characters';
 
   @override
-  String get searchHint => 'Search by name';
+  String get searchHint => 'Enter the full name';
 
   @override
   String get nothingFound => 'Nothing found';

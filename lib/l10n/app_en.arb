@@ -1,6 +1,6 @@
 {
   "appTitle": "Game of Thrones characters",
-  "searchHint": "Search by name",
+  "searchHint": "Enter the full name",
   "nothingFound": "Nothing found",
   "tryAnotherQuery": "Try another query",
   "characterNotFound": "Character not found",

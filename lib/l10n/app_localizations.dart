@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchHint.
   ///
   /// In ru, this message translates to:
-  /// **'Поиск по имени'**
+  /// **'Введите полное имя'**
   String get searchHint;
 
   /// No description provided for @nothingFound.

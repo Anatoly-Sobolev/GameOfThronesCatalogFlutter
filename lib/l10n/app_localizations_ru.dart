@@ -13,7 +13,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Персонажи Игры престолов';
 
   @override
-  String get searchHint => 'Поиск по имени';
+  String get searchHint => 'Введите полное имя';
 
   @override
   String get nothingFound => 'Ничего не найдено';

@@ -39,9 +39,12 @@ class FixtureRepository implements ICharacterRepository {
   Future<List<CharacterModel>> getCharacters({
     String query = '',
     int page = 1,
-  }) async => page == 1
-      ? entries.where((item) => item.name.contains(query)).toList()
-      : [];
+  }) async {
+    if (page != 1) return [];
+    final name = query.trim().toLowerCase();
+    if (name.isEmpty) return entries;
+    return entries.where((item) => item.name.toLowerCase() == name).toList();
+  }
   @override
   Future<CharacterModel?> getCharacterById(int id) async =>
       entries.where((item) => item.id == id).firstOrNull;
@@ -84,7 +87,13 @@ void main() {
     await tester.pump(const Duration(milliseconds: 401));
     await tester.pumpAndSettle();
 
-    expect(find.text('Arya Stark'), findsOneWidget);
+    expect(find.text('Ничего не найдено'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Arya Stark');
+    await tester.pump(const Duration(milliseconds: 401));
+    await tester.pumpAndSettle();
+
+    expect(find.widgetWithText(Card, 'Arya Stark'), findsOneWidget);
     expect(find.text('Jon Snow'), findsNothing);
   });
 

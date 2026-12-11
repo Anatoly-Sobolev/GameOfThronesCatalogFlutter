@@ -1,6 +1,6 @@
 {
   "appTitle": "Персонажи Игры престолов",
-  "searchHint": "Поиск по имени",
+  "searchHint": "Введите полное имя",
   "nothingFound": "Ничего не найдено",
   "tryAnotherQuery": "Попробуйте изменить запрос",
   "characterNotFound": "Персонаж не найден",
