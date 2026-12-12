@@ -2,7 +2,7 @@ import 'package:game_of_thrones_catalog/features/character/data/local_character_
 import 'package:game_of_thrones_catalog/features/character/domain/character_model.dart';
 
 class MemoryCharacterSource implements ILocalCharacterSource {
-  final pages = <(String, int), List<CharacterModel>>{};
+  final pages = <int, List<CharacterModel>>{};
   final details = <int, CharacterModel>{};
   List<CharacterModel> favorites = [];
 
@@ -15,15 +15,11 @@ class MemoryCharacterSource implements ILocalCharacterSource {
   }
 
   @override
-  Future<List<CharacterModel>?> readPage(String query, int page) async =>
-      pages[(query, page)];
+  Future<List<CharacterModel>?> readPage(int page) async => pages[page];
+
   @override
-  Future<void> savePage(
-    String query,
-    int page,
-    List<CharacterModel> items,
-  ) async {
-    pages[(query, page)] = items;
+  Future<void> savePage(int page, List<CharacterModel> items) async {
+    pages[page] = items;
   }
 
   @override

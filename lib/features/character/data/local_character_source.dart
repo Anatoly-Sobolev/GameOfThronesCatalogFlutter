@@ -9,8 +9,8 @@ import 'mappers/stored_character_mapper.dart';
 import 'stored_character_dto.dart';
 
 abstract interface class ILocalCharacterSource {
-  Future<List<CharacterModel>?> readPage(String query, int page);
-  Future<void> savePage(String query, int page, List<CharacterModel> items);
+  Future<List<CharacterModel>?> readPage(int page);
+  Future<void> savePage(int page, List<CharacterModel> items);
   Future<CharacterModel?> readDetail(int id);
   Future<void> saveDetail(CharacterModel item);
   Future<List<CharacterModel>> readFavorites();
@@ -30,17 +30,16 @@ class LocalCharacterSource implements ILocalCharacterSource {
   Future<void> saveFavorites(List<CharacterModel> items) =>
       _write(_favorites, items);
 
-  String _pageKey(String query, int page) =>
-      'page.$page.${query.trim().toLowerCase()}';
+  // Сохраняем прежний формат ключа для уже загруженных страниц каталога.
+  String _pageKey(int page) => 'page.$page.';
   String _detailKey(int id) => 'character.$id';
 
   @override
-  Future<List<CharacterModel>?> readPage(String query, int page) =>
-      _read(_pageKey(query, page));
+  Future<List<CharacterModel>?> readPage(int page) => _read(_pageKey(page));
 
   @override
-  Future<void> savePage(String query, int page, List<CharacterModel> items) =>
-      _write(_pageKey(query, page), items);
+  Future<void> savePage(int page, List<CharacterModel> items) =>
+      _write(_pageKey(page), items);
 
   @override
   Future<CharacterModel?> readDetail(int id) async {

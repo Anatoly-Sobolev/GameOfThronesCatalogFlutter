@@ -15,12 +15,20 @@ class CharacterRepository implements ICharacterRepository {
   Future<CatalogData<List<CharacterModel>>> getCharacters({
     String query = '',
     int page = 1,
-  }) => _load(
-    () async =>
-        (await source.page(query, page)).map((dto) => dto.toModel()).toList(),
-    () => local.readPage(query, page),
-    (items) => local.savePage(query, page, items),
-  );
+  }) async {
+    final name = query.trim();
+    Future<List<CharacterModel>> fetch() async {
+      final rows = await source.page(name, page);
+      return rows.map((dto) => dto.toModel()).toList();
+    }
+
+    if (name.isNotEmpty) return CatalogData(await fetch());
+    return _load(
+      fetch,
+      () => local.readPage(page),
+      (items) => local.savePage(page, items),
+    );
+  }
 
   @override
   Future<CatalogData<CharacterModel?>> getCharacterById(int id) async {
