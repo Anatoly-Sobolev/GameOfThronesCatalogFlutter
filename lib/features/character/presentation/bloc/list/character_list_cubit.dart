@@ -2,11 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/load_failure.dart';
-
-import '../../../domain/i_character_repository.dart';
-
 import '../../../domain/character_model.dart';
+import '../../../domain/i_character_repository.dart';
+import '../../../domain/load_failure.dart';
 import 'character_list_state.dart';
 
 class CharacterListCubit extends Cubit<CharacterListState> {
@@ -18,11 +16,21 @@ class CharacterListCubit extends Cubit<CharacterListState> {
   bool _busy = false;
 
   Future<void> load() => _fetch(state.query, _generation, []);
-  void search(String query) {
+
+  void _resetPagination() {
     _timer?.cancel();
     _generation++;
     _busy = false;
     _page = 1;
+  }
+
+  Future<void> refresh() {
+    _resetPagination();
+    return load();
+  }
+
+  void search(String query) {
+    _resetPagination();
     emit(CharacterListLoading(query: query));
     _timer = Timer(const Duration(milliseconds: 400), load);
   }
@@ -46,14 +54,17 @@ class CharacterListCubit extends Cubit<CharacterListState> {
       final page = await _repository.getCharacters(query: query, page: _page);
       if (isClosed || generation != _generation) return;
       _page++;
-      final combined = [...previous, ...page];
+      final fromCache =
+          page.fromCache || (previous.isNotEmpty && state.fromCache);
+      final combined = [...previous, ...page.value];
       emit(
         combined.isEmpty
-            ? CharacterListNotFound(query: query)
+            ? CharacterListNotFound(query: query, fromCache: fromCache)
             : CharacterListLoaded(
                 combined,
                 query: query,
-                more: page.length == 20,
+                more: page.value.length == 20,
+                fromCache: fromCache,
               ),
       );
     } on LoadFailure catch (failure) {
@@ -61,7 +72,12 @@ class CharacterListCubit extends Cubit<CharacterListState> {
       emit(
         previous.isEmpty
             ? CharacterListError(query: query, failure: failure)
-            : CharacterListLoaded(previous, query: query, failure: failure),
+            : CharacterListLoaded(
+                previous,
+                query: query,
+                failure: failure,
+                fromCache: state.fromCache,
+              ),
       );
     } finally {
       if (generation == _generation) _busy = false;

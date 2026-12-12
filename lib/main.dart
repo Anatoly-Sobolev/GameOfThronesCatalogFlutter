@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import 'app.dart';
+import 'common/settings/settings_storage.dart';
 
-void main() {
-  const languageCode = String.fromEnvironment('LOCALE', defaultValue: 'ru');
-  runApp(GameOfThronesApp(initialLocale: Locale(languageCode)));
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final settings = await SettingsStorage.open();
+  runApp(GameOfThronesApp(initialLocale: settings.locale, settings: settings));
 }

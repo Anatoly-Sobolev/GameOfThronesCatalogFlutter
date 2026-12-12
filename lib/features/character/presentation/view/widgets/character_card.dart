@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
+import '../../../../../common/layout/adaptive_catalog.dart';
 
 import '../../../domain/character_model.dart';
 import '../../../../../l10n/app_localizations.dart';
@@ -16,7 +17,7 @@ class CharacterCard extends StatelessWidget {
     return Card(
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => context.push('/characters/${character.id}'),
+        onTap: () => openCatalogRoute(context, '/characters/${character.id}'),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(

@@ -13,6 +13,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Game of Thrones characters';
 
   @override
+  String get cachedData => 'Showing saved data';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get noFavorites => 'No favorite characters yet';
+
+  @override
+  String get addFavorite => 'Add to favorites';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get retryFavorites => 'Could not read or save favorites. Retry';
+
+  @override
+  String get selectCharacter => 'Select a character from the list';
+
+  @override
+  String get exportFavorites => 'Export favorites';
+
+  @override
+  String exportSaved(String path) {
+    return 'File saved to $path';
+  }
+
+  @override
+  String get exportDownloaded => 'File sent to browser downloads';
+
+  @override
+  String get exportUnavailable => 'Export is unavailable on this platform';
+
+  @override
+  String get exportFailed => 'Could not save the file';
+
+  @override
   String get searchHint => 'Enter the full name';
 
   @override

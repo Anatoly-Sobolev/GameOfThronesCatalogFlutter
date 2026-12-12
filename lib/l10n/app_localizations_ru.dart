@@ -13,6 +13,48 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Персонажи Игры престолов';
 
   @override
+  String get cachedData => 'Показаны сохранённые данные';
+
+  @override
+  String get refresh => 'Обновить';
+
+  @override
+  String get favorites => 'Избранное';
+
+  @override
+  String get noFavorites => 'Пока нет избранных персонажей';
+
+  @override
+  String get addFavorite => 'В избранное';
+
+  @override
+  String get removeFavorite => 'Убрать из избранного';
+
+  @override
+  String get retryFavorites =>
+      'Не удалось прочитать или сохранить избранное. Повторить';
+
+  @override
+  String get selectCharacter => 'Выберите персонажа из списка';
+
+  @override
+  String get exportFavorites => 'Экспортировать избранное';
+
+  @override
+  String exportSaved(String path) {
+    return 'Файл сохранён в $path';
+  }
+
+  @override
+  String get exportDownloaded => 'Файл передан в загрузки браузера';
+
+  @override
+  String get exportUnavailable => 'Экспорт на этой платформе недоступен';
+
+  @override
+  String get exportFailed => 'Не удалось сохранить файл';
+
+  @override
   String get searchHint => 'Введите полное имя';
 
   @override

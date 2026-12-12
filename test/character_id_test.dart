@@ -1,3 +1,5 @@
+import 'memory_character_source.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:game_of_thrones_catalog/features/character/data/character_api.dart';
@@ -41,6 +43,7 @@ void main() {
       );
       final repository = CharacterRepository(
         NetworkCharacterSource(CharacterApi(dio)),
+        MemoryCharacterSource(),
       );
       final cubit = CharacterListCubit(repository);
       addTearDown(cubit.close);
