@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
@@ -42,6 +43,13 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
     return BlocBuilder<CharacterListCubit, CharacterListState>(
       builder: (context, state) => AppScaffold(
         title: strings.appTitle,
+        actions: [
+          IconButton(
+            tooltip: strings.favorites,
+            icon: const Icon(Icons.star_outline),
+            onPressed: () => context.push('/favorites'),
+          ),
+        ],
         body: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(

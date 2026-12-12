@@ -8,12 +8,14 @@ class AppScaffold extends StatelessWidget {
     required this.title,
     required this.body,
     this.showBackButton = false,
+    this.actions = const [],
     super.key,
   });
 
   final String title;
   final Widget body;
   final bool showBackButton;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,11 @@ class AppScaffold extends StatelessWidget {
       appBar: AppBar(
         automaticallyImplyLeading: showBackButton,
         title: Text(title),
-        actions: const [LanguageToggleButton(), ThemeToggleButton()],
+        actions: [
+          ...actions,
+          const LanguageToggleButton(),
+          const ThemeToggleButton(),
+        ],
       ),
       body: SafeArea(child: body),
     );

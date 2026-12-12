@@ -1,6 +1,11 @@
 {
   "appTitle": "Game of Thrones characters",
   "cachedData": "Showing saved data",
+  "favorites": "Favorites",
+  "noFavorites": "No favorite characters yet",
+  "addFavorite": "Add to favorites",
+  "removeFavorite": "Remove from favorites",
+  "retryFavorites": "Could not read or save favorites. Retry",
   "searchHint": "Enter the full name",
   "nothingFound": "Nothing found",
   "tryAnotherQuery": "Try another query",

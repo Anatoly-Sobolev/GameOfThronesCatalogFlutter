@@ -13,6 +13,7 @@ import '../bloc/detail/character_detail_cubit.dart';
 import '../bloc/detail/character_detail_state.dart';
 import '../utils/character_format.dart';
 import 'widgets/character_avatar.dart';
+import 'widgets/favorite_button.dart';
 
 class CharacterDetailScreen extends StatelessWidget {
   const CharacterDetailScreen({super.key});
@@ -63,7 +64,8 @@ class CharacterDetailScreen extends StatelessWidget {
             children: [
               if (state.fromCache) const CachedNotice(),
               Center(child: CharacterAvatar(character: character, radius: 48)),
-              const SizedBox(height: 24),
+              FavoriteButton(character: character),
+              const SizedBox(height: 12),
               _DetailRow(
                 label: strings.gender,
                 value: character.gender.genderLabel(strings),

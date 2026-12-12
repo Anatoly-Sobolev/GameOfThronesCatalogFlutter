@@ -6,6 +6,8 @@ import 'package:dio/dio.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'features/character/data/favorites_repository.dart';
+import 'features/character/presentation/bloc/favorites/favorites_cubit.dart';
 import 'features/character/data/local_character_source.dart';
 import 'common/network/dio_client.dart';
 import 'features/character/data/character_api.dart';
@@ -34,30 +36,45 @@ class GameOfThronesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<Dio>(
-      create: (_) => createDioClient(),
-      dispose: (client) => client.close(force: true),
-      child: RepositoryProvider<ICharacterRepository>(
-        create: (context) =>
-            repository ??
-            CharacterRepository(
-              NetworkCharacterSource(CharacterApi(context.read<Dio>())),
-              LocalCharacterSource(SharedPreferencesAsync()),
-            ),
-        child: MultiBlocProvider(
-          providers: [
-            BlocProvider(create: (context) => ThemeCubit(settings)),
-            BlocProvider(
-              create: (context) => LocaleCubit(initialLocale, settings),
-            ),
-            BlocProvider(
-              create: (context) =>
-                  CharacterListCubit(context.read<ICharacterRepository>())
-                    ..load(),
-            ),
-          ],
-          child: const _AppView(),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<Dio>(
+          create: (_) => createDioClient(),
+          dispose: (client) => client.close(force: true),
         ),
+        RepositoryProvider(
+          create: (_) => LocalCharacterSource(SharedPreferencesAsync()),
+        ),
+        RepositoryProvider(
+          create: (context) =>
+              FavoritesRepository(context.read<LocalCharacterSource>()),
+        ),
+        RepositoryProvider<ICharacterRepository>(
+          create: (context) =>
+              repository ??
+              CharacterRepository(
+                NetworkCharacterSource(CharacterApi(context.read<Dio>())),
+                context.read<LocalCharacterSource>(),
+              ),
+        ),
+      ],
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (context) =>
+                FavoritesCubit(context.read<FavoritesRepository>()),
+          ),
+          BlocProvider(create: (context) => ThemeCubit(settings)),
+          BlocProvider(
+            create: (context) => LocaleCubit(initialLocale, settings),
+          ),
+          BlocProvider(
+            create: (context) =>
+                CharacterListCubit(context.read<ICharacterRepository>())
+                  ..load(),
+          ),
+        ],
+        child: const _AppView(),
       ),
     );
   }

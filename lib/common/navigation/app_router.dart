@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/character/presentation/view/character_detail_page.dart';
 import '../../features/character/presentation/view/character_list_screen.dart';
+import '../../features/character/presentation/view/favorites_screen.dart';
 import '../../l10n/app_localizations.dart';
 import '../widgets/app_scaffold.dart';
 
@@ -12,6 +13,7 @@ final appRouter = GoRouter(
       path: '/',
       builder: (context, state) => const CharacterListScreen(),
       routes: [
+        GoRoute(path: 'favorites', builder: (_, _) => const FavoritesScreen()),
         GoRoute(
           path: 'characters/:id',
           builder: (context, state) {

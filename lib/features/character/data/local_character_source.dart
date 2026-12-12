@@ -19,6 +19,13 @@ class LocalCharacterSource implements ILocalCharacterSource {
   LocalCharacterSource(this._preferences);
   final SharedPreferencesAsync _preferences;
 
+  static const _favorites = 'favorites';
+
+  Future<List<CharacterModel>> readFavorites() async =>
+      await _read(_favorites) ?? [];
+  Future<void> saveFavorites(List<CharacterModel> items) =>
+      _write(_favorites, items);
+
   String _pageKey(String query, int page) =>
       'page.$page.${query.trim().toLowerCase()}';
   String _detailKey(int id) => 'character.$id';

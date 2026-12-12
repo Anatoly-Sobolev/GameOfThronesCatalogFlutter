@@ -110,6 +110,36 @@ abstract class AppLocalizations {
   /// **'Показаны сохранённые данные'**
   String get cachedData;
 
+  /// No description provided for @favorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное'**
+  String get favorites;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет избранных персонажей'**
+  String get noFavorites;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'В избранное'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать из избранного'**
+  String get removeFavorite;
+
+  /// No description provided for @retryFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать или сохранить избранное. Повторить'**
+  String get retryFavorites;
+
   /// No description provided for @searchHint.
   ///
   /// In ru, this message translates to:
