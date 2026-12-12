@@ -9,6 +9,7 @@ import 'features/character/data/character_api.dart';
 import 'features/character/data/network_character_source.dart';
 import 'common/locale/locale_cubit.dart';
 import 'common/navigation/app_router.dart';
+import 'common/settings/settings_storage.dart';
 import 'common/theme/app_theme.dart';
 import 'common/theme/theme_cubit.dart';
 import 'features/character/data/character_repository.dart';
@@ -20,10 +21,12 @@ class GameOfThronesApp extends StatelessWidget {
   const GameOfThronesApp({
     required this.initialLocale,
     this.repository,
+    this.settings,
     super.key,
   });
 
   final Locale initialLocale;
+  final SettingsStorage? settings;
   final ICharacterRepository? repository;
 
   @override
@@ -39,8 +42,10 @@ class GameOfThronesApp extends StatelessWidget {
             ),
         child: MultiBlocProvider(
           providers: [
-            BlocProvider(create: (context) => ThemeCubit()),
-            BlocProvider(create: (context) => LocaleCubit(initialLocale)),
+            BlocProvider(create: (context) => ThemeCubit(settings)),
+            BlocProvider(
+              create: (context) => LocaleCubit(initialLocale, settings),
+            ),
             BlocProvider(
               create: (context) =>
                   CharacterListCubit(context.read<ICharacterRepository>())
