@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+
+import '../../../../common/layout/adaptive_catalog.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
@@ -47,7 +49,7 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
           IconButton(
             tooltip: strings.favorites,
             icon: const Icon(Icons.star_outline),
-            onPressed: () => context.push('/favorites'),
+            onPressed: () => openCatalogRoute(context, '/favorites'),
           ),
         ],
         body: Padding(

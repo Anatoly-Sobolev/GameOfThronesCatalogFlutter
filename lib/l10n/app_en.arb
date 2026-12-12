@@ -6,6 +6,7 @@
   "addFavorite": "Add to favorites",
   "removeFavorite": "Remove from favorites",
   "retryFavorites": "Could not read or save favorites. Retry",
+  "selectCharacter": "Select a character from the list",
   "searchHint": "Enter the full name",
   "nothingFound": "Nothing found",
   "tryAnotherQuery": "Try another query",

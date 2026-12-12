@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+
+import '../../../../common/layout/adaptive_catalog.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
 import '../../../../common/widgets/cached_notice.dart';
@@ -135,7 +136,7 @@ class _RelatedCharacterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        onTap: () => context.push('/characters/${character.id}'),
+        onTap: () => openCatalogRoute(context, '/characters/${character.id}'),
         leading: CharacterAvatar(character: character, radius: 22),
         title: Text(title),
         subtitle: Text(character.name),

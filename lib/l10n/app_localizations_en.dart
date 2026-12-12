@@ -31,6 +31,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retryFavorites => 'Could not read or save favorites. Retry';
 
   @override
+  String get selectCharacter => 'Select a character from the list';
+
+  @override
   String get searchHint => 'Enter the full name';
 
   @override

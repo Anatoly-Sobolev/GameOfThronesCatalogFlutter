@@ -32,6 +32,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось прочитать или сохранить избранное. Повторить';
 
   @override
+  String get selectCharacter => 'Выберите персонажа из списка';
+
+  @override
   String get searchHint => 'Введите полное имя';
 
   @override

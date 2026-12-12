@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Не удалось прочитать или сохранить избранное. Повторить'**
   String get retryFavorites;
 
+  /// No description provided for @selectCharacter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите персонажа из списка'**
+  String get selectCharacter;
+
   /// No description provided for @searchHint.
   ///
   /// In ru, this message translates to:
