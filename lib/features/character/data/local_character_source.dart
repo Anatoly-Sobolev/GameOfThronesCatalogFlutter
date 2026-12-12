@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../domain/character_model.dart';
+import '../domain/local_storage_failure.dart';
 import 'mappers/stored_character_mapper.dart';
 import 'stored_character_dto.dart';
 
@@ -13,6 +13,8 @@ abstract interface class ILocalCharacterSource {
   Future<void> savePage(String query, int page, List<CharacterModel> items);
   Future<CharacterModel?> readDetail(int id);
   Future<void> saveDetail(CharacterModel item);
+  Future<List<CharacterModel>> readFavorites();
+  Future<void> saveFavorites(List<CharacterModel> items);
 }
 
 class LocalCharacterSource implements ILocalCharacterSource {
@@ -21,8 +23,10 @@ class LocalCharacterSource implements ILocalCharacterSource {
 
   static const _favorites = 'favorites';
 
+  @override
   Future<List<CharacterModel>> readFavorites() async =>
       await _read(_favorites) ?? [];
+  @override
   Future<void> saveFavorites(List<CharacterModel> items) =>
       _write(_favorites, items);
 
@@ -50,7 +54,7 @@ class LocalCharacterSource implements ILocalCharacterSource {
 
   Future<List<CharacterModel>?> _read(String key) async {
     try {
-      final raw = await _preferences.getString(key);
+      final raw = await _accessPreferences(() => _preferences.getString(key));
       if (raw == null) return null;
       final rows = jsonDecode(raw) as List;
       return rows
@@ -66,14 +70,21 @@ class LocalCharacterSource implements ILocalCharacterSource {
       return null;
     } on TypeError {
       return null;
-    } on PlatformException {
-      return null;
     }
   }
 
-  Future<void> _write(String key, List<CharacterModel> items) =>
-      _preferences.setString(
-        key,
-        jsonEncode(items.map((item) => item.toStored().toJson()).toList()),
-      );
+  Future<void> _write(String key, List<CharacterModel> items) {
+    final value = jsonEncode(
+      items.map((item) => item.toStored().toJson()).toList(),
+    );
+    return _accessPreferences(() => _preferences.setString(key, value));
+  }
+
+  Future<T> _accessPreferences<T>(Future<T> Function() access) async {
+    try {
+      return await access();
+    } on Exception catch (cause) {
+      throw LocalStorageFailure(cause);
+    }
+  }
 }

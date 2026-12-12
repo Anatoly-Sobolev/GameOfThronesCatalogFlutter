@@ -19,6 +19,7 @@ import 'common/theme/app_theme.dart';
 import 'common/theme/theme_cubit.dart';
 import 'features/character/data/character_repository.dart';
 import 'features/character/domain/i_character_repository.dart';
+import 'features/character/domain/i_favorites_repository.dart';
 import 'features/character/presentation/bloc/list/character_list_cubit.dart';
 import 'l10n/app_localizations.dart';
 
@@ -42,19 +43,19 @@ class GameOfThronesApp extends StatelessWidget {
           create: (_) => createDioClient(),
           dispose: (client) => client.close(force: true),
         ),
-        RepositoryProvider(
+        RepositoryProvider<ILocalCharacterSource>(
           create: (_) => LocalCharacterSource(SharedPreferencesAsync()),
         ),
-        RepositoryProvider(
+        RepositoryProvider<IFavoritesRepository>(
           create: (context) =>
-              FavoritesRepository(context.read<LocalCharacterSource>()),
+              FavoritesRepository(context.read<ILocalCharacterSource>()),
         ),
         RepositoryProvider<ICharacterRepository>(
           create: (context) =>
               repository ??
               CharacterRepository(
                 NetworkCharacterSource(CharacterApi(context.read<Dio>())),
-                context.read<LocalCharacterSource>(),
+                context.read<ILocalCharacterSource>(),
               ),
         ),
       ],
@@ -62,7 +63,7 @@ class GameOfThronesApp extends StatelessWidget {
         providers: [
           BlocProvider(
             create: (context) =>
-                FavoritesCubit(context.read<FavoritesRepository>()),
+                FavoritesCubit(context.read<IFavoritesRepository>()),
           ),
           BlocProvider(create: (context) => ThemeCubit(settings)),
           BlocProvider(

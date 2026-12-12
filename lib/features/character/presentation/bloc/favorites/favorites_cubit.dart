@@ -2,7 +2,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../common/platform/export_result.dart';
 
-import '../../../data/favorites_repository.dart';
+import '../../../domain/i_favorites_repository.dart';
+import '../../../domain/local_storage_failure.dart';
 import '../../../domain/character_model.dart';
 
 sealed class FavoritesState {
@@ -24,10 +25,10 @@ final class FavoritesError extends FavoritesState {
 
 class FavoritesCubit extends Cubit<FavoritesState> {
   FavoritesCubit(this._repository) : super(const FavoritesLoading()) {
-    _pending = load();
+    load();
   }
-  final FavoritesRepository _repository;
-  late Future<void> _pending;
+  final IFavoritesRepository _repository;
+  Future<void> _pending = Future.value();
 
   Future<ExportResult> export() async {
     await _pending;
@@ -36,14 +37,14 @@ class FavoritesCubit extends Cubit<FavoritesState> {
     return const ExportFailed();
   }
 
-  Future<void> load() async {
+  Future<void> load() => _pending = _pending.then((_) async {
     try {
       final items = await _repository.load();
       if (!isClosed) emit(FavoritesReady(items));
-    } on Exception {
+    } on LocalStorageFailure {
       if (!isClosed) emit(const FavoritesError());
     }
-  }
+  });
 
   Future<void> toggle(CharacterModel character) =>
       _pending = _pending.then((_) async {
@@ -58,7 +59,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
         try {
           await _repository.save(items);
           if (!isClosed) emit(FavoritesReady(items));
-        } on Exception {
+        } on LocalStorageFailure {
           if (!isClosed) emit(const FavoritesError());
         }
       });
