@@ -2,6 +2,8 @@
 
 Ветка `feature/lab-6_storage` создана от `feature/lab-3_network` на коммите `a724ee5`. Для просмотра только изменений ЛР6 базой сравнения служит ветка ЛР3. [Исходный PR ЛР3](https://github.com/Anatoly-Sobolev/GameOfThronesCatalogFlutter/pull/2)
 
+[Общий отчёт по ЛР5 и ЛР6 (PDF)](report.pdf) · [Редактируемая версия (DOCX)](report.docx)
+
 ## Реализация
 
 | Сценарий | Как это устроено |
