@@ -4,6 +4,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'package:dio/dio.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'features/character/data/local_character_source.dart';
 import 'common/network/dio_client.dart';
 import 'features/character/data/character_api.dart';
 import 'features/character/data/network_character_source.dart';
@@ -39,6 +42,7 @@ class GameOfThronesApp extends StatelessWidget {
             repository ??
             CharacterRepository(
               NetworkCharacterSource(CharacterApi(context.read<Dio>())),
+              LocalCharacterSource(SharedPreferencesAsync()),
             ),
         child: MultiBlocProvider(
           providers: [

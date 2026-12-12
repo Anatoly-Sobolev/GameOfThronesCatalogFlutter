@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
+import '../../../../common/widgets/cached_notice.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/character_model.dart';
 import '../utils/load_failure_format.dart';
@@ -60,6 +61,7 @@ class CharacterDetailScreen extends StatelessWidget {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (state.fromCache) const CachedNotice(),
               Center(child: CharacterAvatar(character: character, radius: 48)),
               const SizedBox(height: 24),
               _DetailRow(

@@ -13,6 +13,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Game of Thrones characters';
 
   @override
+  String get cachedData => 'Showing saved data';
+
+  @override
   String get searchHint => 'Enter the full name';
 
   @override

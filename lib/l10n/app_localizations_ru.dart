@@ -13,6 +13,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Персонажи Игры престолов';
 
   @override
+  String get cachedData => 'Показаны сохранённые данные';
+
+  @override
   String get searchHint => 'Введите полное имя';
 
   @override

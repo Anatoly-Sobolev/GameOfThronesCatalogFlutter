@@ -104,6 +104,12 @@ abstract class AppLocalizations {
   /// **'Персонажи Игры престолов'**
   String get appTitle;
 
+  /// No description provided for @cachedData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показаны сохранённые данные'**
+  String get cachedData;
+
   /// No description provided for @searchHint.
   ///
   /// In ru, this message translates to:

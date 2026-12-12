@@ -36,24 +36,27 @@ class FixtureRepository implements ICharacterRepository {
           )
           .toList();
   @override
-  Future<List<CharacterModel>> getCharacters({
+  Future<CatalogData<List<CharacterModel>>> getCharacters({
     String query = '',
     int page = 1,
   }) async {
-    if (page != 1) return [];
+    if (page != 1) return const CatalogData([]);
     final name = query.trim().toLowerCase();
-    if (name.isEmpty) return entries;
-    return entries.where((item) => item.name.toLowerCase() == name).toList();
+    if (name.isEmpty) return CatalogData(entries);
+    return CatalogData(
+      entries.where((item) => item.name.toLowerCase() == name).toList(),
+    );
   }
+
   @override
-  Future<CharacterModel?> getCharacterById(int id) async =>
-      entries.where((item) => item.id == id).firstOrNull;
+  Future<CatalogData<CharacterModel?>> getCharacterById(int id) async =>
+      CatalogData(entries.where((item) => item.id == id).firstOrNull);
 }
 
 class UnavailableFatherRepository extends FixtureRepository {
   const UnavailableFatherRepository();
   @override
-  Future<CharacterModel?> getCharacterById(int id) async {
+  Future<CatalogData<CharacterModel?>> getCharacterById(int id) async {
     if (id == 4) throw LoadFailure.offline;
     return super.getCharacterById(id);
   }

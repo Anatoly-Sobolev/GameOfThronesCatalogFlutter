@@ -10,18 +10,18 @@ import 'package:game_of_thrones_catalog/features/character/presentation/bloc/det
 class FailingRepository implements ICharacterRepository {
   Object? failure;
   @override
-  Future<List<CharacterModel>> getCharacters({
+  Future<CatalogData<List<CharacterModel>>> getCharacters({
     String query = '',
     int page = 1,
   }) async {
     if (failure != null) throw failure!;
-    return [];
+    return const CatalogData([]);
   }
 
   @override
-  Future<CharacterModel?> getCharacterById(int id) async {
+  Future<CatalogData<CharacterModel?>> getCharacterById(int id) async {
     if (failure != null) throw failure!;
-    return null;
+    return const CatalogData(null);
   }
 }
 
@@ -29,29 +29,32 @@ class PageRetryRepository implements ICharacterRepository {
   final pages = <int>[];
   bool failPage = true;
   @override
-  Future<List<CharacterModel>> getCharacters({
+  Future<CatalogData<List<CharacterModel>>> getCharacters({
     String query = '',
     int page = 1,
   }) async {
     pages.add(page);
     if (page == 2 && failPage) throw LoadFailure.timeout;
-    return List.generate(
-      20,
-      (index) => CharacterModel(
-        id: (page - 1) * 20 + index + 1,
-        name: 'Character $index',
-        gender: '',
-        culture: '',
-        born: '',
-        titles: [],
-        aliases: [],
-        playedBy: [],
+    return CatalogData(
+      List.generate(
+        20,
+        (index) => CharacterModel(
+          id: (page - 1) * 20 + index + 1,
+          name: 'Character $index',
+          gender: '',
+          culture: '',
+          born: '',
+          titles: [],
+          aliases: [],
+          playedBy: [],
+        ),
       ),
     );
   }
 
   @override
-  Future<CharacterModel?> getCharacterById(int id) async => null;
+  Future<CatalogData<CharacterModel?>> getCharacterById(int id) async =>
+      const CatalogData(null);
 }
 
 void main() {

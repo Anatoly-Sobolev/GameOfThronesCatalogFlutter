@@ -46,14 +46,17 @@ class CharacterListCubit extends Cubit<CharacterListState> {
       final page = await _repository.getCharacters(query: query, page: _page);
       if (isClosed || generation != _generation) return;
       _page++;
-      final combined = [...previous, ...page];
+      final fromCache =
+          page.fromCache || (state is CharacterListLoaded && state.fromCache);
+      final combined = [...previous, ...page.value];
       emit(
         combined.isEmpty
-            ? CharacterListNotFound(query: query)
+            ? CharacterListNotFound(query: query, fromCache: fromCache)
             : CharacterListLoaded(
                 combined,
                 query: query,
-                more: page.length == 20,
+                more: page.value.length == 20,
+                fromCache: fromCache,
               ),
       );
     } on LoadFailure catch (failure) {
@@ -61,7 +64,12 @@ class CharacterListCubit extends Cubit<CharacterListState> {
       emit(
         previous.isEmpty
             ? CharacterListError(query: query, failure: failure)
-            : CharacterListLoaded(previous, query: query, failure: failure),
+            : CharacterListLoaded(
+                previous,
+                query: query,
+                failure: failure,
+                fromCache: state.fromCache,
+              ),
       );
     } finally {
       if (generation == _generation) _busy = false;
