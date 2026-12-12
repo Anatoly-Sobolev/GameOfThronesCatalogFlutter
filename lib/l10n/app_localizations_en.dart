@@ -16,6 +16,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cachedData => 'Showing saved data';
 
   @override
+  String get refresh => 'Refresh';
+
+  @override
   String get favorites => 'Favorites';
 
   @override

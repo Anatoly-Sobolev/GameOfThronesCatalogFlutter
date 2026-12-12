@@ -110,6 +110,12 @@ abstract class AppLocalizations {
   /// **'Показаны сохранённые данные'**
   String get cachedData;
 
+  /// No description provided for @refresh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить'**
+  String get refresh;
+
   /// No description provided for @favorites.
   ///
   /// In ru, this message translates to:

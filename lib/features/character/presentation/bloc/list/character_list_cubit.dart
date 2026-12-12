@@ -2,11 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../domain/load_failure.dart';
-
-import '../../../domain/i_character_repository.dart';
-
 import '../../../domain/character_model.dart';
+import '../../../domain/i_character_repository.dart';
+import '../../../domain/load_failure.dart';
 import 'character_list_state.dart';
 
 class CharacterListCubit extends Cubit<CharacterListState> {
@@ -18,11 +16,21 @@ class CharacterListCubit extends Cubit<CharacterListState> {
   bool _busy = false;
 
   Future<void> load() => _fetch(state.query, _generation, []);
-  void search(String query) {
+
+  void _resetPagination() {
     _timer?.cancel();
     _generation++;
     _busy = false;
     _page = 1;
+  }
+
+  Future<void> refresh() {
+    _resetPagination();
+    return load();
+  }
+
+  void search(String query) {
+    _resetPagination();
     emit(CharacterListLoading(query: query));
     _timer = Timer(const Duration(milliseconds: 400), load);
   }
@@ -47,7 +55,7 @@ class CharacterListCubit extends Cubit<CharacterListState> {
       if (isClosed || generation != _generation) return;
       _page++;
       final fromCache =
-          page.fromCache || (state is CharacterListLoaded && state.fromCache);
+          page.fromCache || (previous.isNotEmpty && state.fromCache);
       final combined = [...previous, ...page.value];
       emit(
         combined.isEmpty

@@ -1,6 +1,7 @@
 {
   "appTitle": "Game of Thrones characters",
   "cachedData": "Showing saved data",
+  "refresh": "Refresh",
   "favorites": "Favorites",
   "noFavorites": "No favorite characters yet",
   "addFavorite": "Add to favorites",

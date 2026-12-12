@@ -23,6 +23,7 @@ class CharacterListScreen extends StatefulWidget {
 
 class _CharacterListScreenState extends State<CharacterListScreen> {
   late final TextEditingController _searchController;
+  final _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -34,8 +35,14 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
 
   @override
   void dispose() {
+    _scrollController.dispose();
     _searchController.dispose();
     super.dispose();
+  }
+
+  void _refresh() {
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    context.read<CharacterListCubit>().refresh();
   }
 
   @override
@@ -56,7 +63,10 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
           padding: const EdgeInsets.all(16),
           child: Column(
             children: [
-              if (state.fromCache) const CachedNotice(),
+              if (state.fromCache) ...[
+                CachedNotice(onRefresh: _refresh),
+                const SizedBox(height: 8),
+              ],
               TextField(
                 controller: _searchController,
                 onChanged: context.read<CharacterListCubit>().search,
@@ -75,7 +85,12 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              Expanded(child: _CharacterListContent(state: state)),
+              Expanded(
+                child: _CharacterListContent(
+                  state: state,
+                  controller: _scrollController,
+                ),
+              ),
             ],
           ),
         ),
@@ -85,9 +100,10 @@ class _CharacterListScreenState extends State<CharacterListScreen> {
 }
 
 class _CharacterListContent extends StatelessWidget {
-  const _CharacterListContent({required this.state});
+  const _CharacterListContent({required this.state, required this.controller});
 
   final CharacterListState state;
+  final ScrollController controller;
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +143,7 @@ class _CharacterListContent extends StatelessWidget {
       CharacterListLoaded(:final characters, :final more, :final failure) =>
         ListView.separated(
           key: const PageStorageKey('character-list'),
+          controller: controller,
           itemCount: characters.length + (more ? 1 : 0),
           separatorBuilder: (context, index) => const SizedBox(height: 12),
           itemBuilder: (context, index) {

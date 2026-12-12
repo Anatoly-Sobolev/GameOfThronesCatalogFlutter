@@ -16,6 +16,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cachedData => 'Показаны сохранённые данные';
 
   @override
+  String get refresh => 'Обновить';
+
+  @override
   String get favorites => 'Избранное';
 
   @override
