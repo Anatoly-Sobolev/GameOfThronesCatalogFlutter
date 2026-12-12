@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../domain/character_model.dart';
+import '../../../../../l10n/app_localizations.dart';
+import '../../utils/character_format.dart';
 import 'character_avatar.dart';
 
 class CharacterCard extends StatelessWidget {
@@ -32,7 +34,9 @@ class CharacterCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       character.culture.isEmpty
-                          ? character.gender
+                          ? character.gender.genderLabel(
+                              AppLocalizations.of(context)!,
+                            )
                           : character.culture,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),

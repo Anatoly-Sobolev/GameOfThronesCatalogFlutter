@@ -1,6 +1,6 @@
 {
   "appTitle": "Персонажи Игры престолов",
-  "searchHint": "Поиск по имени",
+  "searchHint": "Введите полное имя",
   "nothingFound": "Ничего не найдено",
   "tryAnotherQuery": "Попробуйте изменить запрос",
   "characterNotFound": "Персонаж не найден",
@@ -15,5 +15,10 @@
   "male": "Мужской",
   "female": "Женский",
   "changeTheme": "Сменить тему",
-  "changeLanguage": "Сменить язык"
+  "changeLanguage": "Сменить язык",
+  "errorOffline": "Нет подключения к интернету",
+  "errorTimeout": "Сервер не ответил вовремя",
+  "errorServer": "Ошибка сервера",
+  "errorInvalidResponse": "Не удалось прочитать ответ сервера",
+  "retry": "Повторить"
 }

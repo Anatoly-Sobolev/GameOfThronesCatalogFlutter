@@ -5,7 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../common/widgets/app_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/character_model.dart';
+import '../utils/load_failure_format.dart';
+
 import '../bloc/detail/character_detail_cubit.dart';
+
 import '../bloc/detail/character_detail_state.dart';
 import '../utils/character_format.dart';
 import 'widgets/character_avatar.dart';
@@ -23,6 +26,23 @@ class CharacterDetailScreen extends StatelessWidget {
           title: strings.appTitle,
           showBackButton: true,
           body: const Center(child: CircularProgressIndicator()),
+        ),
+        CharacterDetailError(:final id, :final failure) => AppScaffold(
+          title: strings.appTitle,
+          showBackButton: true,
+          body: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(failure.message(strings)),
+                TextButton(
+                  onPressed: () =>
+                      context.read<CharacterDetailCubit>().load(id),
+                  child: Text(strings.retry),
+                ),
+              ],
+            ),
+          ),
         ),
         CharacterDetailNotFound() => AppScaffold(
           title: strings.characterNotFound,

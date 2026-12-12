@@ -1,6 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../domain/load_failure.dart';
+
 import '../../../domain/i_character_repository.dart';
+import '../../../domain/character_model.dart';
 import 'character_detail_state.dart';
 
 class CharacterDetailCubit extends Cubit<CharacterDetailState> {
@@ -10,24 +13,35 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
   final ICharacterRepository _repository;
 
   Future<void> load(int id) async {
-    final character = await _repository.getCharacterById(id);
-    if (character == null) {
+    emit(const CharacterDetailLoading());
+    try {
+      final character = await _repository.getCharacterById(id);
+      if (character == null) {
+        if (isClosed) {
+          return;
+        }
+        emit(CharacterDetailNotFound(id));
+        return;
+      }
+
+      if (isClosed) return;
+      CharacterModel? father;
+      final fatherId = character.fatherId;
+      if (fatherId != null) {
+        try {
+          father = await _repository.getCharacterById(fatherId);
+        } on LoadFailure {
+          father = null;
+        }
+      }
+
       if (isClosed) {
         return;
       }
-      emit(CharacterDetailNotFound(id));
-      return;
+
+      emit(CharacterDetailLoaded(character, father: father));
+    } on LoadFailure catch (failure) {
+      if (!isClosed) emit(CharacterDetailError(id, failure));
     }
-
-    final fatherId = character.fatherId;
-    final father = fatherId == null
-        ? null
-        : await _repository.getCharacterById(fatherId);
-
-    if (isClosed) {
-      return;
-    }
-
-    emit(CharacterDetailLoaded(character, father: father));
   }
 }

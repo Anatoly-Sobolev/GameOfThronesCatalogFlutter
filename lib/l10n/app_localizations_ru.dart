@@ -13,7 +13,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appTitle => 'Персонажи Игры престолов';
 
   @override
-  String get searchHint => 'Поиск по имени';
+  String get searchHint => 'Введите полное имя';
 
   @override
   String get nothingFound => 'Ничего не найдено';
@@ -59,4 +59,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get changeLanguage => 'Сменить язык';
+
+  @override
+  String get errorOffline => 'Нет подключения к интернету';
+
+  @override
+  String get errorTimeout => 'Сервер не ответил вовремя';
+
+  @override
+  String get errorServer => 'Ошибка сервера';
+
+  @override
+  String get errorInvalidResponse => 'Не удалось прочитать ответ сервера';
+
+  @override
+  String get retry => 'Повторить';
 }

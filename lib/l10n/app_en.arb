@@ -1,6 +1,6 @@
 {
   "appTitle": "Game of Thrones characters",
-  "searchHint": "Search by name",
+  "searchHint": "Enter the full name",
   "nothingFound": "Nothing found",
   "tryAnotherQuery": "Try another query",
   "characterNotFound": "Character not found",
@@ -15,5 +15,10 @@
   "male": "Male",
   "female": "Female",
   "changeTheme": "Change theme",
-  "changeLanguage": "Change language"
+  "changeLanguage": "Change language",
+  "errorOffline": "No internet connection",
+  "errorTimeout": "The server took too long to respond",
+  "errorServer": "Server error",
+  "errorInvalidResponse": "Unable to read the server response",
+  "retry": "Retry"
 }

@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'package:dio/dio.dart';
+
+import 'common/network/dio_client.dart';
+import 'features/character/data/character_api.dart';
+import 'features/character/data/network_character_source.dart';
 import 'common/locale/locale_cubit.dart';
 import 'common/navigation/app_router.dart';
 import 'common/theme/app_theme.dart';
@@ -12,25 +17,38 @@ import 'features/character/presentation/bloc/list/character_list_cubit.dart';
 import 'l10n/app_localizations.dart';
 
 class GameOfThronesApp extends StatelessWidget {
-  const GameOfThronesApp({required this.initialLocale, super.key});
+  const GameOfThronesApp({
+    required this.initialLocale,
+    this.repository,
+    super.key,
+  });
 
   final Locale initialLocale;
+  final ICharacterRepository? repository;
 
   @override
   Widget build(BuildContext context) {
-    return RepositoryProvider<ICharacterRepository>(
-      create: (context) => CharacterRepository(),
-      child: MultiBlocProvider(
-        providers: [
-          BlocProvider(create: (context) => ThemeCubit()),
-          BlocProvider(create: (context) => LocaleCubit(initialLocale)),
-          BlocProvider(
-            create: (context) =>
-                CharacterListCubit(context.read<ICharacterRepository>())
-                  ..load(),
-          ),
-        ],
-        child: const _AppView(),
+    return RepositoryProvider<Dio>(
+      create: (_) => createDioClient(),
+      dispose: (client) => client.close(force: true),
+      child: RepositoryProvider<ICharacterRepository>(
+        create: (context) =>
+            repository ??
+            CharacterRepository(
+              NetworkCharacterSource(CharacterApi(context.read<Dio>())),
+            ),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(create: (context) => ThemeCubit()),
+            BlocProvider(create: (context) => LocaleCubit(initialLocale)),
+            BlocProvider(
+              create: (context) =>
+                  CharacterListCubit(context.read<ICharacterRepository>())
+                    ..load(),
+            ),
+          ],
+          child: const _AppView(),
+        ),
       ),
     );
   }

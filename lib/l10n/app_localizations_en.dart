@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Game of Thrones characters';
 
   @override
-  String get searchHint => 'Search by name';
+  String get searchHint => 'Enter the full name';
 
   @override
   String get nothingFound => 'Nothing found';
@@ -59,4 +59,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeLanguage => 'Change language';
+
+  @override
+  String get errorOffline => 'No internet connection';
+
+  @override
+  String get errorTimeout => 'The server took too long to respond';
+
+  @override
+  String get errorServer => 'Server error';
+
+  @override
+  String get errorInvalidResponse => 'Unable to read the server response';
+
+  @override
+  String get retry => 'Retry';
 }
