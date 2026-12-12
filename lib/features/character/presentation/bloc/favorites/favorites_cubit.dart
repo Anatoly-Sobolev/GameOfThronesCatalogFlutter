@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../common/platform/export_result.dart';
+
 import '../../../data/favorites_repository.dart';
 import '../../../domain/character_model.dart';
 
@@ -26,6 +28,13 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   }
   final FavoritesRepository _repository;
   late Future<void> _pending;
+
+  Future<ExportResult> export() async {
+    await _pending;
+    final current = state;
+    if (current is FavoritesReady) return _repository.export(current.items);
+    return const ExportFailed();
+  }
 
   Future<void> load() async {
     try {

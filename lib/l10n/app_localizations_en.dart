@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -32,6 +31,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectCharacter => 'Select a character from the list';
+
+  @override
+  String get exportFavorites => 'Export favorites';
+
+  @override
+  String exportSaved(String path) {
+    return 'File saved to $path';
+  }
+
+  @override
+  String get exportDownloaded => 'File sent to browser downloads';
+
+  @override
+  String get exportUnavailable => 'Export is unavailable on this platform';
+
+  @override
+  String get exportFailed => 'Could not save the file';
 
   @override
   String get searchHint => 'Enter the full name';

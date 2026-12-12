@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -28,11 +27,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get removeFavorite => 'Убрать из избранного';
 
   @override
-  String get retryFavorites =>
-      'Не удалось прочитать или сохранить избранное. Повторить';
+  String get retryFavorites => 'Не удалось прочитать или сохранить избранное. Повторить';
 
   @override
   String get selectCharacter => 'Выберите персонажа из списка';
+
+  @override
+  String get exportFavorites => 'Экспортировать избранное';
+
+  @override
+  String exportSaved(String path) {
+    return 'Файл сохранён в $path';
+  }
+
+  @override
+  String get exportDownloaded => 'Файл передан в загрузки браузера';
+
+  @override
+  String get exportUnavailable => 'Экспорт на этой платформе недоступен';
+
+  @override
+  String get exportFailed => 'Не удалось сохранить файл';
 
   @override
   String get searchHint => 'Введите полное имя';
