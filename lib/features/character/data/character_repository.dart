@@ -22,6 +22,7 @@ class CharacterRepository implements ICharacterRepository {
       return rows.map((dto) => dto.toModel()).toList();
     }
 
+    // Cache the unfiltered catalog. Search results go directly through the network.
     if (name.isNotEmpty) return CatalogData(await fetch());
     return _load(
       fetch,

@@ -19,6 +19,7 @@ class CharacterListCubit extends Cubit<CharacterListState> {
 
   void _resetPagination() {
     _timer?.cancel();
+    // A response from a previous search or refresh must not replace the new list.
     _generation++;
     _busy = false;
     _page = 1;
@@ -63,6 +64,7 @@ class CharacterListCubit extends Cubit<CharacterListState> {
             : CharacterListLoaded(
                 combined,
                 query: query,
+                // Keep this in sync with the page size requested by CharacterApi.
                 more: page.value.length == 20,
                 fromCache: fromCache,
               ),

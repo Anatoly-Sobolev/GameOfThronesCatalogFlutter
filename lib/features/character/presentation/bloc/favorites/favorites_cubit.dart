@@ -33,6 +33,7 @@ class FavoritesCubit extends Cubit<FavoritesState> {
   Future<ExportResult> export() async {
     await _pending;
     final current = state;
+    // Export the same items that the ready state exposes to the screen.
     if (current is FavoritesReady) return _repository.export(current.items);
     return const ExportFailed();
   }
