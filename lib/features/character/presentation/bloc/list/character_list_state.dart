@@ -3,9 +3,10 @@ import '../../../domain/load_failure.dart';
 import '../../../domain/character_model.dart';
 
 sealed class CharacterListState {
-  const CharacterListState({required this.query});
+  const CharacterListState({required this.query, this.fromCache = false});
 
   final String query;
+  final bool fromCache;
 }
 
 final class CharacterListLoading extends CharacterListState {
@@ -17,6 +18,7 @@ final class CharacterListLoaded extends CharacterListState {
     this.characters, {
     required super.query,
     this.more = true,
+    super.fromCache,
     this.failure,
   });
   final bool more;
@@ -25,7 +27,7 @@ final class CharacterListLoaded extends CharacterListState {
 }
 
 final class CharacterListNotFound extends CharacterListState {
-  const CharacterListNotFound({required super.query});
+  const CharacterListNotFound({required super.query, super.fromCache});
 }
 
 final class CharacterListError extends CharacterListState {

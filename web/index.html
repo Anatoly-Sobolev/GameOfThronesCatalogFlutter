@@ -41,6 +41,30 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    async function startCatalog() {
+      if ('serviceWorker' in navigator) {
+        try {
+          const registration = await navigator.serviceWorker.register('offline.js');
+          if (!navigator.serviceWorker.controller) {
+            const worker = registration.installing || registration.waiting;
+            if (worker) await new Promise(resolve => {
+              const finished = () => {
+                if (worker.state === 'activated' || worker.state === 'redundant') resolve();
+              };
+              worker.addEventListener('statechange', finished);
+              finished();
+            });
+          }
+        } catch {
+          // Private browsing can disable persistent storage.
+        }
+      }
+      const script = document.createElement('script');
+      script.src = 'flutter_bootstrap.js';
+      document.body.appendChild(script);
+    }
+    startCatalog();
+  </script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
+
+import '../../../../common/layout/adaptive_catalog.dart';
 
 import '../../../../common/widgets/app_scaffold.dart';
+import '../../../../common/widgets/cached_notice.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/character_model.dart';
 import '../utils/load_failure_format.dart';
@@ -12,6 +14,7 @@ import '../bloc/detail/character_detail_cubit.dart';
 import '../bloc/detail/character_detail_state.dart';
 import '../utils/character_format.dart';
 import 'widgets/character_avatar.dart';
+import 'widgets/favorite_button.dart';
 
 class CharacterDetailScreen extends StatelessWidget {
   const CharacterDetailScreen({super.key});
@@ -60,8 +63,10 @@ class CharacterDetailScreen extends StatelessWidget {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (state.fromCache) const CachedNotice(),
               Center(child: CharacterAvatar(character: character, radius: 48)),
-              const SizedBox(height: 24),
+              FavoriteButton(character: character),
+              const SizedBox(height: 12),
               _DetailRow(
                 label: strings.gender,
                 value: character.gender.genderLabel(strings),
@@ -131,7 +136,7 @@ class _RelatedCharacterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        onTap: () => context.push('/characters/${character.id}'),
+        onTap: () => openCatalogRoute(context, '/characters/${character.id}'),
         leading: CharacterAvatar(character: character, radius: 22),
         title: Text(title),
         subtitle: Text(character.name),

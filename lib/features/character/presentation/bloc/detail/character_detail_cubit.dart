@@ -15,7 +15,8 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
   Future<void> load(int id) async {
     emit(const CharacterDetailLoading());
     try {
-      final character = await _repository.getCharacterById(id);
+      final result = await _repository.getCharacterById(id);
+      final character = result.value;
       if (character == null) {
         if (isClosed) {
           return;
@@ -29,7 +30,7 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
       final fatherId = character.fatherId;
       if (fatherId != null) {
         try {
-          father = await _repository.getCharacterById(fatherId);
+          father = (await _repository.getCharacterById(fatherId)).value;
         } on LoadFailure {
           father = null;
         }
@@ -39,7 +40,13 @@ class CharacterDetailCubit extends Cubit<CharacterDetailState> {
         return;
       }
 
-      emit(CharacterDetailLoaded(character, father: father));
+      emit(
+        CharacterDetailLoaded(
+          character,
+          father: father,
+          fromCache: result.fromCache,
+        ),
+      );
     } on LoadFailure catch (failure) {
       if (!isClosed) emit(CharacterDetailError(id, failure));
     }

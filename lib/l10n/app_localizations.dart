@@ -104,6 +104,84 @@ abstract class AppLocalizations {
   /// **'Персонажи Игры престолов'**
   String get appTitle;
 
+  /// No description provided for @cachedData.
+  ///
+  /// In ru, this message translates to:
+  /// **'Показаны сохранённые данные'**
+  String get cachedData;
+
+  /// No description provided for @refresh.
+  ///
+  /// In ru, this message translates to:
+  /// **'Обновить'**
+  String get refresh;
+
+  /// No description provided for @favorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Избранное'**
+  String get favorites;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Пока нет избранных персонажей'**
+  String get noFavorites;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'В избранное'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In ru, this message translates to:
+  /// **'Убрать из избранного'**
+  String get removeFavorite;
+
+  /// No description provided for @retryFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось прочитать или сохранить избранное. Повторить'**
+  String get retryFavorites;
+
+  /// No description provided for @selectCharacter.
+  ///
+  /// In ru, this message translates to:
+  /// **'Выберите персонажа из списка'**
+  String get selectCharacter;
+
+  /// No description provided for @exportFavorites.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспортировать избранное'**
+  String get exportFavorites;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл сохранён в {path}'**
+  String exportSaved(String path);
+
+  /// No description provided for @exportDownloaded.
+  ///
+  /// In ru, this message translates to:
+  /// **'Файл передан в загрузки браузера'**
+  String get exportDownloaded;
+
+  /// No description provided for @exportUnavailable.
+  ///
+  /// In ru, this message translates to:
+  /// **'Экспорт на этой платформе недоступен'**
+  String get exportUnavailable;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не удалось сохранить файл'**
+  String get exportFailed;
+
   /// No description provided for @searchHint.
   ///
   /// In ru, this message translates to:

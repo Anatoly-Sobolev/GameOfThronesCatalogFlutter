@@ -11,9 +11,14 @@ final class CharacterDetailLoading extends CharacterDetailState {
 }
 
 final class CharacterDetailLoaded extends CharacterDetailState {
-  const CharacterDetailLoaded(this.character, {this.father});
+  const CharacterDetailLoaded(
+    this.character, {
+    this.father,
+    this.fromCache = false,
+  });
 
   final CharacterModel character;
+  final bool fromCache;
   final CharacterModel? father;
 }
 

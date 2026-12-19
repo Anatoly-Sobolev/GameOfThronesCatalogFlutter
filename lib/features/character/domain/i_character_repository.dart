@@ -1,7 +1,15 @@
 import 'character_model.dart';
 
-abstract interface class ICharacterRepository {
-  Future<List<CharacterModel>> getCharacters({String query = '', int page = 1});
+class CatalogData<T> {
+  const CatalogData(this.value, {this.fromCache = false});
+  final T value;
+  final bool fromCache;
+}
 
-  Future<CharacterModel?> getCharacterById(int id);
+abstract interface class ICharacterRepository {
+  Future<CatalogData<List<CharacterModel>>> getCharacters({
+    String query = '',
+    int page = 1,
+  });
+  Future<CatalogData<CharacterModel?>> getCharacterById(int id);
 }
